@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI编程学习成果展示 - 快速订单系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #764ba2;
+            --text: #333;
+            --text-light: #666;
+            --bg: #f8f9fa;
+            --white: #fff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .card p {
+            color: var(--text-light);
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .card ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Pain Points */
+        .pain-points {
+            background: var(--white);
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .pain-item {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .pain-item h4 {
+            color: #e53e3e;
+            margin-bottom: 8px;
+        }
+
+        /* Solution */
+        .solution-item {
+            background: #f0fff4;
+            border-left: 4px solid #38a169;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .solution-item h4 {
+            color: #38a169;
+            margin-bottom: 8px;
+        }
+
+        /* Screenshots */
+        .screenshots {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .screenshot-item {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-item:hover {
+            transform: scale(1.02);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            object-position: top;
+            border-bottom: 1px solid #eee;
+        }
+
+        .screenshot-item .caption {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .screenshot-item .caption h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .screenshot-item .caption p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            top: 25px;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -10px;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-content h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Learning Path */
+        .learning-path {
+            background: var(--white);
+        }
+
+        .path-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .path-step {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 25px 30px;
+            border-radius: 16px;
+            text-align: center;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .path-step .step-num {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--white);
+            color: var(--primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+        }
+
+        .path-step h4 {
+            margin-bottom: 10px;
+        }
+
+        /* Demo Section */
+        .demo {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .demo .section-title {
+            color: var(--white);
+        }
+
+        .demo .section-title::after {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .demo-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .demo-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .demo-info {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .demo-info p {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .demo-info strong {
+            display: inline-block;
+            width: 100px;
+        }
+
+        .demo-btn {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .tech-tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: rgba(255,255,255,0.7);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 20px;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                left: 0;
+                text-align: left;
+            }
+
+            .timeline-item::before {
+                left: 10px !important;
+                right: auto !important;
+            }
+
+            .screenshot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>AI编程学习成果展示</h1>
+            <p class="subtitle">从零到一，用AI辅助开发完整的订单管理系统</p>
+            <span class="badge">Claude Code + Flask + SQLite</span>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">项目路演</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>项目名称</h3>
+                    <p>快速订单系统 - 为宝健经销商提供批量下单、订单拆分、发货管理的一站式解决方案</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Flask 3.0</span>
+                        <span class="tech-tag">SQLite3</span>
+                        <span class="tech-tag">HTML/CSS/JS</span>
+                        <span class="tech-tag">飞书API</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>开发规模</h3>
+                    <p>历经23个开发阶段，从基础功能到完整系统</p>
+                    <ul>
+                        <li>17个数据表设计</li>
+                        <li>50+ API接口</li>
+                        <li>8个前端页面</li>
+                        <li>36个版本迭代</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⏱️</div>
+                    <h3>开发周期</h3>
+                    <p>2026年1月31日 - 2月4日，5天完成从0到1的全栈开发</p>
+                    <ul>
+                        <li>需求分析与PRD编写</li>
+                        <li>数据库设计与API开发</li>
+                        <li>前端页面与交互实现</li>
+                        <li>飞书集成与物流追踪</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section class="section pain-points">
+        <div class="container">
+            <h2 class="section-title">痛点场景</h2>
+            <div class="pain-grid">
+                <div class="pain-item">
+                    <h4>批量下单繁琐</h4>
+                    <p>经销商需要为多个购货人下单，每次都要重复填写信息，效率低下</p>
+                </div>
+                <div class="pain-item">
+                    <h4>订单拆分复杂</h4>
+                    <p>PLUS会员订单需要拆分（每单只能用一张无门槛券），手动拆分容易出错</p>
+                </div>
+                <div class="pain-item">
+                    <h4>发货管理混乱</h4>
+                    <p>多地址发货、欠货补发、物流追踪，全靠Excel和微信群沟通</p>
+                </div>
+                <div class="pain-item">
+                    <h4>通知不及时</h4>
+                    <p>新订单、发货状态、收款确认等信息无法实时同步给管理员</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">MVP解决方案</h2>
+            <div class="pain-grid">
+                <div class="solution-item">
+                    <h4>批量卡号输入</h4>
+                    <p>支持多购货人同时下单，购货人信息自动保存，下次可快速选择</p>
+                </div>
+                <div class="solution-item">
+                    <h4>智能订单拆分</h4>
+                    <p>系统自动识别PLUS会员，按规则拆分订单，超出部分自动合并</p>
+                </div>
+                <div class="solution-item">
+                    <h4>多地址发货管理</h4>
+                    <p>支持一个订单发往多个地址，商品分配、欠货补发、一键复制地址</p>
+                </div>
+                <div class="solution-item">
+                    <h4>飞书双向交互</h4>
+                    <p>8种通知场景，在飞书内直接审批用户、确认收款、填写运单号</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section screenshots">
+        <div class="container">
+            <h2 class="section-title">系统截图</h2>
+            <div class="screenshot-grid">
+                <div class="screenshot-item">
+                    <img src="screenshots/home.png" alt="首页">
+                    <div class="caption">
+                        <h4>首页导航</h4>
+                        <p>卡片式布局，清晰的功能入口</p>
+                    </div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="screenshots/new-order.png" alt="新建订单">
+                    <div class="caption">
+                        <h4>新建订单</h4>
+                        <p>批量购货人输入，商品分类选择</p>
+                    </div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="screenshots/my-orders.png" alt="我的订单">
+                    <div class="caption">
+                        <h4>我的订单</h4>
+                        <p>订单状态追踪，发货地址管理</p>
+                    </div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="screenshots/admin.png" alt="管理后台">
+                    <div class="caption">
+                        <h4>管理后台</h4>
+                        <p>商品分类管理，拖拽排序</p>
+                    </div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="screenshots/admin-orders.png" alt="订单管理">
+                    <div class="caption">
+                        <h4>订单管理</h4>
+                        <p>卡片式订单展示，内联编辑金额</p>
+                    </div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="screenshots/login.png" alt="登录页面">
+                    <div class="caption">
+                        <h4>登录页面</h4>
+                        <p>简洁的登录界面，支持注册审批</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Journey -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">从点子到产品的思路</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>需求调研</h4>
+                        <p>与用户沟通，了解实际业务流程和痛点，明确核心需求</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>PRD文档</h4>
+                        <p>编写详细的产品需求文档，定义功能模块、API接口、数据结构</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>分阶段开发</h4>
+                        <p>将大项目拆分为23个小阶段，每个阶段聚焦一个功能模块</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>迭代优化</h4>
+                        <p>根据使用反馈持续优化，36个版本迭代，不断完善用户体验</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Review -->
+    <section class="section learning-path">
+        <div class="container">
+            <h2 class="section-title">AI编程学习复盘</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">💡</div>
+                    <h3>核心心得</h3>
+                    <ul>
+                        <li>AI是强大的编程助手，但需要清晰的需求描述</li>
+                        <li>建立开发规范（DEV_STATUS.md）让AI更好地理解项目</li>
+                        <li>分阶段迭代比一次性完成更可控</li>
+                        <li>及时记录版本历史，方便回溯和调试</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛠️</div>
+                    <h3>实用技巧</h3>
+                    <ul>
+                        <li>用PRD文档作为AI的"上下文"</li>
+                        <li>每次会话开始时让AI先读取项目状态</li>
+                        <li>复杂功能拆分为小任务逐个完成</li>
+                        <li>遇到Bug时提供完整的错误信息</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚠️</div>
+                    <h3>踩过的坑</h3>
+                    <ul>
+                        <li>需求描述不清导致AI理解偏差</li>
+                        <li>一次性改动太多导致难以定位问题</li>
+                        <li>忘记更新文档导致AI使用过时信息</li>
+                        <li>没有及时测试导致问题累积</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Learning Path -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">AI学习路径推荐</h2>
+            <div class="path-steps">
+                <div class="path-step">
+                    <span class="step-num">1</span>
+                    <h4>从简单开始</h4>
+                    <p>先用AI完成小任务<br>建立信任和熟悉度</p>
+                </div>
+                <div class="path-step">
+                    <span class="step-num">2</span>
+                    <h4>学会提问</h4>
+                    <p>清晰描述需求<br>提供足够的上下文</p>
+                </div>
+                <div class="path-step">
+                    <span class="step-num">3</span>
+                    <h4>建立规范</h4>
+                    <p>创建项目文档<br>让AI理解项目结构</p>
+                </div>
+                <div class="path-step">
+                    <span class="step-num">4</span>
+                    <h4>迭代开发</h4>
+                    <p>分阶段完成功能<br>及时测试和修复</p>
+                </div>
+                <div class="path-step">
+                    <span class="step-num">5</span>
+                    <h4>持续优化</h4>
+                    <p>根据反馈改进<br>积累最佳实践</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="section demo">
+        <div class="container">
+            <h2 class="section-title">在线体验</h2>
+            <div class="demo-box">
+                <h3>访客测试账号</h3>
+                <div class="demo-info">
+                    <p><strong>系统地址：</strong>https://baojian.co/order</p>
+                    <p><strong>用户名：</strong>visitor</p>
+                    <p><strong>密码：</strong>visitor123</p>
+                </div>
+                <a href="https://baojian.co/order" target="_blank" class="demo-btn">立即体验系统</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>AI编程学习成果展示 | 快速订单系统</p>
+            <p style="margin-top: 10px;">Powered by <a href="https://claude.ai" target="_blank">Claude Code</a> | 2026</p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                <a href="https://github.com/stone688256/baoshu-portal" target="_blank">GitHub</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
